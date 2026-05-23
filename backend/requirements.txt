@@ -1,0 +1,15 @@
+# ============================================================
+# HDMS Backend Requirements
+# Capstone Project — Phase 1 + Phase 2
+# Batch: AFDE_MAY26 | Project: HDMS
+# ============================================================
+
+# ── Phase 1: FastAPI + SQLAlchemy (Core) ──────────────────
+fastapi==0.115.0          # Web framework & REST API
+uvicorn[standard]==0.30.6 # ASGI server
+SQLAlchemy==2.0.34        # ORM for SQLite
+pydantic==2.9.2           # Request/response validation
+python-multipart==0.0.9   # Form data support
+
+# ── Phase 2: ETL Pipeline (Data Engineering) ─────────────
+pandas==2.2.2             # CSV extract & transform (ETL)

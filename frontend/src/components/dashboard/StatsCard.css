@@ -1,0 +1,87 @@
+.stats-card {
+  position: relative;
+  padding: 20px;
+  overflow: hidden;
+  cursor: default;
+  border-radius: var(--radius-lg);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  isolation: isolate;
+}
+.stats-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+}
+
+/* Top gradient accent line */
+.stats-card-bar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  opacity: 1;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+/* Icon bubble */
+.stats-card-icon {
+  width: 42px; height: 42px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  margin-bottom: 14px;
+  position: relative;
+  z-index: 1;
+  opacity: 0.92;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+
+/* Counter value */
+.stats-value {
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--text-primary);    /* dark: #f0f4ff  |  light: #111827 */
+  line-height: 1;
+  margin-bottom: 5px;
+  letter-spacing: -1px;
+  animation: countUp 0.7s cubic-bezier(0.4, 0, 0.2, 1) both;
+  text-shadow: none;             /* no glow on numbers */
+}
+
+.stats-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  margin-bottom: 10px;
+}
+
+.stats-footer {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+
+.stats-change {
+  font-size: 10px; font-weight: 700;
+  padding: 2px 7px; border-radius: 10px;
+}
+.stats-change.positive { background: rgba(16,185,129,0.15); color: #34d399; }
+.stats-change.negative { background: rgba(239,68,68,0.15); color: #f87171; }
+.stats-change.neutral  { background: rgba(139,92,246,0.15); color: #a78bfa; }
+
+.stats-sub { font-size: 10px; color: var(--text-muted); }
+
+/* Background glow orb */
+.stats-card-glow {
+  position: absolute;
+  bottom: -30px; right: -30px;
+  width: 110px; height: 110px;
+  border-radius: 50%;
+  opacity: 0.08;
+  filter: blur(28px);
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.3s ease;
+}
+.stats-card:hover .stats-card-glow { opacity: 0.14; }
+
+/* Skeleton */
+.stats-card .skeleton { border-radius: var(--radius-sm); }

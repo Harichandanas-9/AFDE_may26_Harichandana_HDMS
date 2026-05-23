@@ -1,0 +1,23 @@
+/* App.css — shell layout overrides (index.css defines base vars) */
+body {
+  margin: 0; padding: 0;
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* Override app-shell to keep sidebar collapsed state working */
+.app-shell {
+  grid-template-columns: var(--sidebar-width, 220px) 1fr;
+}
+.app-shell[data-sidebar-collapsed='true'] {
+  grid-template-columns: var(--sidebar-collapsed-width, 64px) 1fr;
+}
+
+/* Content padding — header is sticky so offset is needed */
+.app-content {
+  padding: 24px;
+  padding-top: calc(var(--header-height, 60px) + 24px);
+}
+
+@media (max-width: 768px) {
+  .app-content { padding: 16px; padding-top: calc(var(--header-height, 60px) + 16px); }
+}

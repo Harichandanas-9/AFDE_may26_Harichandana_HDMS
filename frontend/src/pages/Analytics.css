@@ -1,0 +1,88 @@
+.analytics-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 1400px;
+}
+
+/* Summary KPIs */
+.analytics-summary-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+.analytics-kpi {
+  padding: 16px 12px;
+  border-radius: var(--radius-lg);
+  text-align: center;
+  transition: var(--transition);
+}
+.analytics-kpi:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+/* Tabs */
+.analytics-tabs {
+  display: flex;
+  gap: 0;
+  padding: 6px;
+  border-radius: var(--radius-lg);
+  overflow-x: auto;
+}
+.analytics-tab {
+  flex: 1;
+  min-width: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+.analytics-tab:hover { background: rgba(255,255,255,0.06); color: var(--text-primary); }
+.analytics-tab.active {
+  background: rgba(124,58,237,0.2);
+  color: #c084fc;
+  box-shadow: 0 0 16px rgba(124,58,237,0.15);
+}
+
+/* Content */
+.analytics-content { display: flex; flex-direction: column; gap: 16px; }
+
+/* Two column */
+.analytics-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* chart card shared */
+.chart-card { padding: 18px; }
+
+/* SLA analysis */
+.sla-analysis-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.sla-detail-card {
+  padding: 16px;
+  border-radius: var(--radius-lg);
+}
+
+@media (max-width: 1100px) {
+  .analytics-summary-row { grid-template-columns: repeat(3, 1fr); }
+  .analytics-two-col { grid-template-columns: 1fr; }
+  .sla-analysis-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 700px) {
+  .analytics-summary-row { grid-template-columns: repeat(2, 1fr); }
+  .sla-analysis-grid { grid-template-columns: 1fr 1fr; }
+  .analytics-tab span:last-child { display: none; }
+}

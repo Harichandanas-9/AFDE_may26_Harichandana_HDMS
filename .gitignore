@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+.eggs/
+.Python
+
+# Virtual envs
+.venv/
+venv/
+env/
+
+# SQLite database file (regenerated on first run)
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
